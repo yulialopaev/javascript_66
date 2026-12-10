@@ -12,7 +12,7 @@ export function loadDraftText(): string {
         return draftText;
 
     } catch (error) {
-        console.warn('Could not load test from storage key. Saving is disabled ', error);
+        console.warn('Could not load text from storage key. Saving is disabled ', error);
         return '';
     }
 }

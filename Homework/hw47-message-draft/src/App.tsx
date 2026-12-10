@@ -20,11 +20,15 @@ function App() {
     }
 
     return (
-        <>
-            <h1>Message Draft</h1>
-            <p>Character count: {characters}</p>
-            <DraftEditor text={text} onClear={clearDraft} onChange={handleChange}/>
-        </>
+        <main className="app">
+            <section className="draft-card">
+                <header className="draft-header">
+                    <h1 className="draft-title">Message Draft</h1>
+                    <p className="character-count">Character count: {characters}</p>
+                </header>
+                <DraftEditor text={text} onClear={clearDraft} onChange={handleChange}/>
+            </section>
+        </main>
     )
 }
 

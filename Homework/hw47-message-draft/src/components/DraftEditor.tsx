@@ -10,20 +10,25 @@ function DraftEditor({text, onClear, onChange}: DraftEditorProps) {
     const [isPreview, setIsPreview] = useState(false);
 
     return (
-        <>
-            <textarea name="draftText"
+        <div className="draft-editor">
+            <textarea className="draft-textarea"
+                      name="draftText"
                       id="draftText"
                       cols={30} rows={10}
                       value={text}
                       onChange={onChange}
+                      placeholder="Write your message..."
             ></textarea>
-            <button type='button' onClick={() => onClear()}>Clear Draft</button>
-            <button type='button'
-                    onClick={() => setIsPreview(!isPreview)}>
-                {isPreview ? "Hide preview" : "Show preview"}
-            </button>
-            {isPreview && <p>{text}</p>}
-        </>
+            <div className="draft-actions">
+                <button className="btn btn-secondary" type='button' onClick={() => onClear()}>Clear Draft</button>
+                <button className="btn btn-primary"
+                        type='button'
+                        onClick={() => setIsPreview(!isPreview)}>
+                    {isPreview ? "Hide preview" : "Show preview"}
+                </button>
+            </div>
+            {isPreview && <p className="draft-preview">{text}</p>}
+        </div>
     )
 }
 

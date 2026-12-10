@@ -1,8 +1,8 @@
 ## Как запустить проект
 
 ```bash
-git clone https://github.com/yulialopaev/javascript_66/hw47-message-draft
-cd hw47-message-draft
+git clone https://github.com/yulialopaev/javascript_66/
+cd Homework/hw47-message-draft
 npm install
 npm run dev
 ```
