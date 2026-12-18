@@ -1,0 +1,118 @@
+import { useState, useEffect } from 'react'
+import './App.css'
+import DeviceList from "./components/DeviceList";
+import DeviceForm  from "./components/DeviceForm";
+import {validateDevice, validateDeviceName} from "./utils/deviceValidation";
+import type {Device, DeviceErrors, DeviceFormData} from "./types/device";
+import {loadDevices, saveDevices} from "./utils/deviceStorage";
+import {useMessageDraft} from "./hooks/useMessageDraft";
+
+function countActiveDevices(devices: Device[]):number {
+    return devices.filter(device => device.isActive).length;
+}
+
+function App() {
+    const {text, updateText, clear, storageError} = useMessageDraft();
+
+    // const [loaded] = useState(loadDevices)
+    // const [devices, setDevices] = useState<Device[]>(loaded.devices);
+    const [isFormOpen, setIsFormOpen] = useState(false);
+    // const activeDeviceCount = countActiveDevices(devices);
+    //
+    // useEffect(() =>{
+    //     document.title = `Active devices: ${activeDeviceCount}`;
+    //     console.log(document.title);
+    // },[activeDeviceCount]);
+    //
+    // useEffect(() => {
+    //     if(loaded.canPersist) {
+    //         saveDevices(devices)
+    //     }
+    // }, [devices, loaded.canPersist]) // изменился массив devices или изменилось значение canPersist
+    //
+    // function editDevice(id:string, newName:string):string {
+    //     const error = validateDeviceName(newName, devices, id);
+    //     if (error) {
+    //         return error;
+    //     }
+    //
+    //     const name = newName.trim();
+    //     setDevices(prev => prev.map(device => (device.id === id ? {...device, name} : device)));
+    //     return "";
+    // }
+    //
+    // function deleteDevice(id: string):void {
+    //     setDevices(prev => prev.filter(device => device.id !== id));
+    // }
+    //
+    // function toggleDeviceStatus(id: string): void {
+    //     setDevices(prev => prev.map(device => (
+    //         device.id === id ? {...device, isActive: !device.isActive} : device
+    //     )));
+    // }
+    //
+    // function addDevice(deviceData: DeviceFormData): DeviceErrors {
+    //     const errors = validateDevice(deviceData, devices);
+    //     if (Object.keys(errors).length > 0) {
+    //         return errors;
+    //     }
+    //
+    //     const newDevice: Device = {
+    //         id: crypto.randomUUID(),
+    //         name: deviceData.name.trim(),
+    //         platform: deviceData.platform,
+    //         isActive: deviceData.isActive,
+    //     };
+    //
+    //     setDevices(prev => [...prev, newDevice]);
+    //     setIsFormOpen(false);
+    //     return errors;
+    // }
+
+
+    return (
+        <main className="page">
+            <header>
+                <p className="kicker">My devices lab</p>
+                <h1>My devices</h1>
+
+                <p className="muted">Control devices</p>
+            </header>
+
+            {
+                !isFormOpen && (
+                    <div className="actions">
+                        <button
+                            onClick={() => setIsFormOpen(true)}>
+                            Add Device
+                        </button>
+                    </div>
+                )
+            }
+
+            {
+                isFormOpen && (
+                    <DeviceForm
+                        onAdd={addDevice}
+                        onCancel={() => setIsFormOpen(false)}
+                    />
+                )
+            }
+
+            <p className="summary">
+                Number of devices: {devices.length}
+            </p>
+            <p className="summary">
+                Active devices: {countActiveDevices(devices)}
+            </p>
+            <DeviceList
+                devices={devices}
+                deleteDevice={deleteDevice}
+                editDevice={editDevice}
+                toggleDeviceStatus={toggleDeviceStatus}
+            />
+        </main>
+    )
+}
+
+export default App

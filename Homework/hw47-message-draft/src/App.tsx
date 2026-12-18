@@ -1,14 +1,14 @@
 import './App.css'
 import {type ChangeEvent, useEffect, useState} from "react";
 import DraftEditor from "./components/DraftEditor.tsx";
-import {loadDraftText, saveDraftText} from "./utils/draftStorage.ts";
+import {loadDraft, saveDraft} from "./utils/draftStorage.ts";
 
 function App() {
-    const [text, setText] = useState(loadDraftText);
+    const [text, setText] = useState(loadDraft); // без круглых скобок как инициализатор
     const characters = text.length
 
     useEffect(() => {
-        saveDraftText(text)
+        saveDraft(text)
     }, [text])
 
     function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {

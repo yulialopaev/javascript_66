@@ -14,13 +14,13 @@ function DraftEditor({text, onClear, onChange}: DraftEditorProps) {
             <textarea className="draft-textarea"
                       name="draftText"
                       id="draftText"
-                      cols={30} rows={10}
+                      rows={10}
                       value={text}
                       onChange={onChange}
                       placeholder="Write your message..."
             ></textarea>
             <div className="draft-actions">
-                <button className="btn btn-secondary" type='button' onClick={() => onClear()}>Clear Draft</button>
+                <button className="btn btn-secondary" type='button' onClick={onClear}>Clear Draft</button>
                 <button className="btn btn-primary"
                         type='button'
                         onClick={() => setIsPreview(!isPreview)}>

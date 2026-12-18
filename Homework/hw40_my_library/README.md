@@ -39,7 +39,7 @@ my-library/
 |   +-- data/
 |   |   +-- books.js
 |   |
-|   +-- App.jsx
+|   +-- App.tsx
 |   +-- App.css
 |   +-- index.css
 |   +-- main.jsx

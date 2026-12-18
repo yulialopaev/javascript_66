@@ -41,7 +41,7 @@ students.js
     |
     | данные
     v
-App.jsx
+App.tsx
     |
     | props
     v
