@@ -22,6 +22,7 @@ import {Route, Routes} from "react-router";
 import NotFoundPage from "./pages/NotFoundPage";
 import DevicesDetailPage from "./pages/DevicesDetailPage";
 import SummaryPage from "./pages/SummaryPage";
+import ServerDevicesPage from "./pages/ServerDevicesPage";
 
 function App() {
     const [loaded] = useState(loadDevices);
@@ -209,6 +210,7 @@ function App() {
                         />
                     }
                 />
+                <Route path="/server-devices" element={<ServerDevicesPage/>}/>
 
                 <Route
                     path="*"
